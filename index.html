@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 — The Unfinished Archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --black: #090909;
+  --panel: #141211;
+  --gold: #c3a16b;
+  --cream: #e9dfd0;
+  --muted: #9b9185;
+  --line: rgba(195,161,107,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+*::selection {
+  background: var(--gold);
+  color: #090909;
+}
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 22px;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(119,75,49,.22),
+      transparent 58%),
+    linear-gradient(180deg,#090909 0%,#120e0c 65%,#090909 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(195,161,107,.12);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 38px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(62px,12vw,125px);
+  line-height: .88;
+  font-weight: 400;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+  margin-top: 13px;
+}
+
+.hero-subtitle {
+  margin: 38px auto 0;
+  max-width: 480px;
+  color: #c0b4a5;
+  font-size: 13px;
+  line-height: 2.1;
+  letter-spacing: 1px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(7px); }
+}
+
+section {
+  padding: 110px 24px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(43px,7vw,76px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.intro-text {
+  max-width: 640px;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 35px 0;
+}
+
+.archive-section {
+  background: #100e0d;
+}
+
+.archive-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.archive-file {
+  min-height: 145px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg,#1c1713,#100e0d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: .5s;
+}
+
+.archive-file::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(195,161,107,.08);
+}
+
+.archive-file:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.file-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.file-month {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.file-status {
+  margin-top: 12px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #766d62;
+}
+
+.nights-section {
+  background:
+    radial-gradient(ellipse at center,#20150f 0%,#090909 70%);
+}
+
+.nights-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.night-card {
+  border: 1px solid var(--line);
+  padding: 35px;
+  margin-bottom: 18px;
+  position: relative;
+  background: rgba(20,18,17,.85);
+  transition: .4s;
+}
+
+.night-card:hover {
+  border-color: var(--gold);
+  transform: translateX(5px);
+}
+
+.night-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.night-months {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(38px,7vw,62px);
+  color: var(--cream);
+  font-weight: 400;
+}
+
+.night-description {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.night-lock {
+  position: absolute;
+  right: 30px;
+  top: 38px;
+  color: var(--gold);
+  font-size: 20px;
+}
+
+.countdown-section {
+  text-align: center;
+  background: #0d0b0a;
+}
+
+.countdown-title {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(35px,6vw,55px);
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px,4vw,40px);
+  margin: 45px 0;
+}
+
+.time-unit {
+  min-width: 55px;
+}
+
+.time-unit strong {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(38px,7vw,65px);
+  font-weight: 400;
+}
+
+.time-unit span {
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--muted);
+}
+
+@media(max-width:600px) {
+  section { padding: 80px 22px; }
+
+  .archive-grid {
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+  }
+
+  .archive-file { min-height: 115px; }
+
+  .file-month { font-size: 18px; }
+
+  .night-card { padding: 27px 20px; }
+
+  .night-lock {
+    right: 18px;
+    top: 27px;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="hero">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">A private archive · December 2026</div>
+
+    <h1>
+      THE YEAR
+      <span>THAT CHANGED YOU.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Twelve months.<br>
+      Countless moments.<br>
+      Experiences you might have forgotten.<br>
+      And a story that deserves to be revisited.
+    </p>
+
+  </div>
+
+  <div class="hero-bottom">SCROLL TO DISCOVER ↓</div>
+
+</header>
+
+
+<section>
+  <div class="container">
+
+    <div class="kicker">A message before we begin</div>
+
+    <h2>
+      You lived every single day of it.
+      But have you really looked back?
+    </h2>
+
+    <div class="divider"></div>
+
+    <p class="intro-text">
+      January feels like a long time ago now.
+
+      So much has happened since then.
+
+      There were new beginnings, unfamiliar places,
+      unexpected experiences, little victories,
+      difficult moments and things you probably
+      didn't even realise would become memories.
+
+      Some days passed quietly.
+      Some changed things.
+      Some taught you something.
+      Some made you discover a version of yourself
+      you hadn't met before.
+
+      <br><br>
+
+      And before this year disappears into another calendar,
+      there's something I want you to do.
+
+      <br><br>
+
+      <strong style="color:var(--cream);font-weight:500;">
+        Come back and look at the year you actually lived.
+      </strong>
+    </p>
+
+  </div>
+</section>
+
+
+<section class="archive-section">
+
+  <div class="container">
+
+    <div class="archive-heading">
+      <div class="kicker">The archive · 001–012</div>
+
+      <h2>Twelve sealed files.</h2>
+
+      <p class="intro-text" style="margin-left:auto;margin-right:auto;">
+        Every month has a place here.
+        Every file holds a chapter.
+        But tonight, none of them are opening.
+      </p>
+    </div>
+
+    <div class="archive-grid">
+
+      <div class="archive-file">
+        <div class="file-number">FILE 001</div>
+        <div class="file-month">JANUARY</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 002</div>
+        <div class="file-month">FEBRUARY</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 003</div>
+        <div class="file-month">MARCH</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 004</div>
+        <div class="file-month">APRIL</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 005</div>
+        <div class="file-month">MAY</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 006</div>
+        <div class="file-month">JUNE</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 007</div>
+        <div class="file-month">JULY</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 008</div>
+        <div class="file-month">AUGUST</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 009</div>
+        <div class="file-month">SEPTEMBER</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 010</div>
+        <div class="file-month">OCTOBER</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 011</div>
+        <div class="file-month">NOVEMBER</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+      <div class="archive-file">
+        <div class="file-number">FILE 012</div>
+        <div class="file-month">DECEMBER</div>
+        <div class="file-status">SEALED</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="nights-section">
+
+  <div class="container">
+
+    <div class="nights-heading">
+
+      <div class="kicker">The countdown has begun</div>
+
+      <h2>Three nights.<br>Three chapters.</h2>
+
+      <p class="intro-text" style="margin-left:auto;margin-right:auto;">
+        The archive will open in three stages.
+        Four months at a time.
+        No skipping ahead.
+      </p>
+
+    </div>
+
+
+    <div class="night-card">
+
+      <div class="night-lock">01</div>
+
+      <div class="night-label">THE FIRST NIGHT · 29 DECEMBER</div>
+
+      <div class="night-months">JANUARY — APRIL</div>
+
+      <p class="night-description">
+        Four months. The opening chapters.
+        The beginning of the journey.
+      </p>
+
+    </div>
+
+
+    <div class="night-card">
+
+      <div class="night-lock">02</div>
+
+      <div class="night-label">THE SECOND NIGHT · 30 DECEMBER</div>
+
+      <div class="night-months">MAY — AUGUST</div>
+
+      <p class="night-description">
+        Four more months.
+        More experiences. More discoveries.
+        More of the story.
+      </p>
+
+    </div>
+
+
+    <div class="night-card">
+
+      <div class="night-lock">03</div>
+
+      <div class="night-label">THE FINAL NIGHT · 31 DECEMBER</div>
+
+      <div class="night-months">SEPTEMBER — DECEMBER</div>
+
+      <p class="night-description">
+        The final four chapters.
+        The final part of the year.
+        The complete picture.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<section class="countdown-section">
+
+  <div class="container">
+
+    <div class="kicker">The first file opens in</div>
+
+    <h2 class="countdown-title">
+      The clock is already ticking.
+    </h2>
+
+    <div class="countdown">
+
+      <div class="time-unit">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+
+      <div class="time-unit">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+
+      <div class="time-unit">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+
+      <div class="time-unit">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+
+    </div>
+
+    <p class="intro-text" style="margin:0 auto;">
+      30 December 2026 · 00:00
+
+      <br><br>
+
+      That's when the first four files become
+      the first part of the story.
+    </p>
+
+  </div>
+
+</section>
+<section style="
+  text-align:center;
+  background:linear-gradient(180deg,#0d0b0a,#090909);
+  padding-top:130px;
+  padding-bottom:140px;
+">
+
+  <div class="container">
+
+    <div class="kicker">One final thing</div>
+
+    <h2 style="max-width:750px;margin:0 auto;">
+      Tonight, you only saw the trailer.
+    </h2>
+
+    <div class="divider" style="margin:35px auto;"></div>
+
+    <p class="intro-text" style="margin:0 auto;">
+      No memories revealed.
+      No stories told.
+      No spoilers.
+
+      <br><br>
+
+      Just a promise that the next three nights
+      are going to be different.
+
+      <br><br>
+
+      Take your time.
+      Let the anticipation build.
+
+      <br><br>
+
+      Because tomorrow night,
+      we turn the first page.
+    </p>
+
+    <div style="
+      margin-top:65px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(32px,6vw,54px);
+      color:var(--gold);
+      font-style:italic;
+    ">
+      The archive awaits.
+    </div>
+
+    <div style="
+      margin-top:22px;
+      font-size:9px;
+      letter-spacing:5px;
+      color:#766d62;
+    ">
+      END OF PREVIEW · 28.12.2026
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer style="
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid rgba(195,161,107,.2);
+  color:#766d62;
+  font-size:9px;
+  letter-spacing:4px;
+">
+  2026 · THE UNFINISHED ARCHIVE
+</footer>
+
+
+<script>
+
+/* LIVE COUNTDOWN TO 30 DECEMBER 2026, MIDNIGHT */
+
+const openingTime = new Date(2026, 11, 30, 0, 0, 0).getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+
+  let difference = openingTime - now;
+
+  if (difference <= 0) {
+
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+
+    return;
+
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+
+/* CINEMATIC SCROLL REVEALS */
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+
+    entries.forEach((entry) => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+
+        revealObserver.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+  { threshold: 0.15 }
+);
+
+document.querySelectorAll(
+  ".archive-file, .night-card, .archive-heading, .nights-heading"
+).forEach((element) => {
+
+  element.style.opacity = "0";
+  element.style.transform = "translateY(25px)";
+  element.style.transition =
+    "opacity 1s ease, transform 1s ease";
+
+  revealObserver.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>
