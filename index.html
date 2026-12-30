@@ -418,11 +418,11 @@ h1 {
 </div>
 </section>
 
-
 <!-- AUGUST -->
 <div class="divider"></div>
 <section class="chapter august" id="august">
 <div class="chapter-inner">
+
   <div class="reveal">
     <div class="chapter-no">CHAPTER 08 / AUGUST 2026</div>
     <h2>The Month Her<br><span class="gold">Efforts Came Home.</span></h2>
@@ -443,30 +443,38 @@ h1 {
 
   <div class="memory-box reveal">
     <div class="memory-label">THE FIRST GOOD NEWS</div>
-    <p>RML APG College of Pharmacy.</p>
-    <p style="font-size:18px;margin-top:12px;color:var(--muted)">She had got a course.</p>
+    <p>Arya Mahila PG College.</p>
+    <p style="font-size:18px;margin-top:12px;color:var(--muted)">She got her first college admission.</p>
   </div>
 
   <div class="story reveal">
     <p>And suddenly, there was happiness.</p>
-    <p>She was so excited that she spent the whole night talking about it. She was happy for herself. Because finally, something had come out of all those months of effort.</p>
-    <p>Her hard work had shown up.</p>
+    <p>She was so excited. After months of wondering whether she would get a college, she finally had something to celebrate.</p>
+    <p>Her hard work had started showing results.</p>
     <p>But August wasn't finished surprising her.</p>
     <p>One day, when you were at her home, another update arrived.</p>
   </div>
 
   <div class="interactive reveal">
-    <div class="memory-label">ANOTHER NOTIFICATION • ANOTHER MOMENT</div>
-    <p class="serif" style="font-size:29px;color:var(--gold)">ROUND 4.</p>
-    <p style="font-size:13px;color:var(--muted);margin-top:8px">Some updates take a moment to believe.</p>
+    <div class="memory-label">ROUND 4 • THE UPDATE THAT CHANGED EVERYTHING</div>
+    <p class="serif" style="font-size:27px;color:var(--gold)">DAV PG COLLEGE, VARANASI</p>
+    <p style="font-size:14px;color:var(--muted);margin-top:10px">
+      A new admission update. A new possibility.
+    </p>
     <button onclick="revealMessage('round4')">OPEN THE UPDATE</button>
     <div class="hidden-message" id="round4">
-      And she got a B. She was enormously happy. Almost unable to believe what was happening. The kind of happiness where you keep looking at the news because it takes a moment to understand that something you've been hoping for is actually happening.
+      B.A. Philosophy Major.
+      English Minor.
+
+      DAV PG College, Varanasi.
+
+      And she was enormously happy. Almost unable to believe what was happening. The girl who had spent so many nights worrying about cutoffs and admissions was finally seeing another dream take shape.
     </div>
   </div>
 
   <div class="story reveal">
-    <p>That girl who had spent so many nights worrying about cutoffs, admissions and whether she would get a college was finally getting to experience the other side of the wait.</p>
+    <p>She was so happy. The kind of happiness where you keep looking at the update because it takes a moment to understand that something you've been hoping for is actually happening.</p>
+    <p>That girl who had spent so many nights wondering whether she would get a college was finally getting to experience the other side of the wait.</p>
     <p>And she deserved every bit of that happiness.</p>
     <p>Because those six or seven months weren't easy.</p>
     <p>She had studied, travelled, sat through examinations, waited for results, navigated registrations, prepared preferences and faced uncertainty again and again.</p>
@@ -479,7 +487,7 @@ h1 {
 
   <div class="memory-box reveal">
     <div class="memory-label">A LETTER FOR AUGUST</div>
-    <p>"I hope you remember how happy you were that night. I hope you remember the excitement in your voice, the disbelief, and the feeling that all those months of effort had finally brought you somewhere. You earned the right to enjoy that moment. Never forget how far you had come."</p>
+    <p>"I hope you remember how happy you were that day. I hope you remember the excitement, the disbelief, and the feeling that all those months of effort had finally brought you somewhere. You earned the right to enjoy that moment. Never forget how far you had come."</p>
   </div>
 
   <div class="award reveal">
@@ -487,95 +495,9 @@ h1 {
     <small>THE AUGUST ARCHIVE HONOUR</small>
     <h3>The Finally, It Happened Award</h3>
   </div>
+
 </div>
 </section>
 
-<!-- FINAL TRANSMISSION -->
-<section id="end" class="screen">
-<div class="end-inner reveal">
-  <div class="eyebrow">End of archive • Night 02</div>
-  <div class="seal"><span>II</span></div>
-  <h2>You Thought<br>You Knew <span class="gold">Her Story?</span></h2>
-  <div class="gold-line"></div>
 
-  <p>
-    By now, you have seen how much she has endured.
-    The sleepless nights, the examinations, the waiting,
-    the uncertainty, the registrations, the cutoffs
-    and finally, the moments when her hard work
-    began showing results.
-  </p>
-
-  <div class="end-title">But you have only seen the beginning.</div>
-
-  <p>
-    The next four months were something else entirely.
-    The greatest months. The greatest struggles.
-    The moments that would challenge her, change her
-    and show her just how much more she was capable of.
-  </p>
-
-  <p style="color:var(--gold);font-family:'Cormorant Garamond';font-size:27px">
-    And trust me, the story gets even bigger from here.
-  </p>
-
-  <div class="gold-line"></div>
-
-  <h2 style="font-size:clamp(38px,7vw,60px)">Let's meet<br><span class="gold">tomorrow.</span></h2>
-
-  <div class="date-card">31 DECEMBER 2026</div>
-
-  <p>
-    One more night. One final archive.
-    A special New Year's Eve edition.
-  </p>
-
-  <div class="end-title">THE FINAL FOUR.</div>
-
-  <div class="footer">
-    THE UNFINISHED ARCHIVE • 2026<br><br>
-    FILE STATUS: NIGHT TWO COMPLETE
-  </div>
-</div>
-</section>
-
-</main>
-
-<script>
-function enterArchive() {
-  document.getElementById('intro').style.display='none';
-  document.getElementById('archive').style.display='block';
-  window.scrollTo({top:0,behavior:'instant'});
-  setTimeout(startReveals,100);
-}
-
-function revealMessage(id) {
-  const box=document.getElementById(id);
-  box.classList.toggle('open');
-}
-
-function startReveals() {
-  const observer=new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting) {
-        entry.target.classList.add('show');
-        observer.unobserve(entry.target);
-      }
-    });
-  },{threshold:0.12});
-
-  document.querySelectorAll('.reveal').forEach(el=>{
-    observer.observe(el);
-  });
-}
-
-window.addEventListener('scroll',()=>{
-  const height=document.documentElement.scrollHeight-window.innerHeight;
-  const progress=height>0?(window.scrollY/height)*100:0;
-  document.getElementById('progressBar').style.width=progress+'%';
-});
-
-</script>
-</body>
-</html>
 
